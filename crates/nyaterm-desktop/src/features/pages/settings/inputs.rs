@@ -155,6 +155,7 @@ impl NyaTermApp {
             SettingsTab::Transfer => self.ensure_transfer_inputs(cx),
             SettingsTab::Security => self.ensure_security_inputs(cx),
             SettingsTab::SyncBackup => self.ensure_cloud_sync_settings_inputs(cx),
+            SettingsTab::VersionInfo => {},
         }
     }
 
@@ -838,7 +839,7 @@ fn acp_input_values(settings: &nyaterm_core::AiSettings) -> Vec<(String, String,
 
 /// Every tab, so the tests below cannot silently miss one that gets added.
 #[cfg(test)]
-pub(in crate::features::pages::settings) const ALL_SETTINGS_TABS: [SettingsTab; 15] = [
+pub(in crate::features::pages::settings) const ALL_SETTINGS_TABS: [SettingsTab; 16] = [
     SettingsTab::General,
     SettingsTab::Appearance,
     SettingsTab::Interaction,
@@ -854,6 +855,7 @@ pub(in crate::features::pages::settings) const ALL_SETTINGS_TABS: [SettingsTab; 
     SettingsTab::Transfer,
     SettingsTab::Security,
     SettingsTab::SyncBackup,
+    SettingsTab::VersionInfo,
 ];
 
 #[cfg(test)]

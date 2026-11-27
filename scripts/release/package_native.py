@@ -34,7 +34,7 @@ WORK_DIR = ROOT_DIR / "target" / "native-package"
 RESOURCE_DIR = ROOT_DIR / "crates" / "nyaterm-app" / "resources"
 ICON_DIR = RESOURCE_DIR / "icons"
 LICENSE_PATH = ROOT_DIR / "LICENSE"
-APP_NAME = "NyaTerm"
+APP_NAME = "hwtools"
 APP_BIN = "nyaterm"
 # Only MCP is part of the base application; native protocol helpers ship as components.
 HELPER_BINS = tuple(Path(name).stem for name in windows_portable.LAYOUT["helper_files"])
@@ -83,7 +83,11 @@ class PackageIdentity:
 
     @property
     def url_schemes(self) -> tuple[str, ...]:
-        return (self.desktop_id, "ssh", "telnet") if self.desktop_id == "nyaterm" else (self.desktop_id,)
+        if self.desktop_id == "hwtools":
+            return (self.desktop_id, "nyaterm", "ssh", "telnet")
+        if self.desktop_id == "hwtools-preview":
+            return (self.desktop_id, "nyaterm-preview")
+        return (self.desktop_id,)
 
     @property
     def macos_bundle_name(self) -> str:
@@ -102,9 +106,9 @@ class PackageIdentity:
         return f"{self.desktop_id}.desktop"
 
 
-STABLE_IDENTITY = PackageIdentity("NyaTerm", "com.kang.nyaterm", "NyaTerm", "nyaterm")
+STABLE_IDENTITY = PackageIdentity("hwtools", "com.hwtools.app", "hwtools", "hwtools")
 PREVIEW_IDENTITY = PackageIdentity(
-    "NyaTerm Preview", "com.kang.nyaterm.preview", "NyaTermPreview", "nyaterm-preview"
+    "hwtools Preview", "com.hwtools.app.preview", "hwtoolsPreview", "hwtools-preview"
 )
 
 # SemVer 2.0: prerelease numeric identifiers cannot have leading zeroes.
@@ -609,7 +613,7 @@ def create_macos_packages(
     resources_dir = bundle / "Contents" / "Resources"
     macos_dir.mkdir(parents=True)
     resources_dir.mkdir(parents=True)
-    app_binary = macos_dir / "NyaTerm"
+    app_binary = macos_dir / APP_BIN
     shutil.copy2(binary, app_binary)
     make_executable(app_binary)
     helper_binaries = copy_helpers(macos_dir, info.target)
@@ -620,7 +624,7 @@ def create_macos_packages(
     plist = {
         "CFBundleDevelopmentRegion": "en",
         "CFBundleDisplayName": identity.display_name,
-        "CFBundleExecutable": "NyaTerm",
+        "CFBundleExecutable": APP_BIN,
         "CFBundleIconFile": "icon.icns",
         "CFBundleIdentifier": identity.macos_identifier,
         "CFBundleInfoDictionaryVersion": "6.0",
@@ -749,7 +753,7 @@ def linux_deb_dependencies(binaries: list[Path]) -> str:
     debian = scratch / "debian"
     debian.mkdir(parents=True)
     (debian / "control").write_text(
-        "Source: nyaterm\nPackage: nyaterm\nArchitecture: any\nDescription: NyaTerm\n",
+        "Source: hwtools\nPackage: hwtools\nArchitecture: any\nDescription: hwtools\n",
         encoding="utf-8",
     )
     # Helpers can pull shared libraries the application itself does not need.
@@ -835,10 +839,10 @@ def create_linux_deb(
             Section: utils
             Priority: optional
             Architecture: {linux_deb_arch(info.target)}
-            Maintainer: Kang <noreply@nyaterm.app>
+            Maintainer: hwtools maintainers
             Depends: {dependencies}
             Recommends: libvulkan1 | mesa-vulkan-drivers
-            Description: NyaTerm native GPUI terminal and SSH client
+            Description: hwtools native GPUI terminal and SSH client
              Native terminal workspace with SSH, SFTP and remote operations.
             """
         ).lstrip(),
@@ -882,9 +886,9 @@ def create_linux_rpm(
         Name: {identity.desktop_id}
         Version: {rpm_version}
         Release: {rpm_release}
-        Summary: NyaTerm native GPUI terminal and SSH client
+        Summary: hwtools native GPUI terminal and SSH client
         License: Apache-2.0
-        URL: https://nyaterm.app
+        URL: https://github.com/8200sec/hwtools
         BuildArch: {linux_rpm_arch(info.target)}
 
         # Private dlopen libraries must never satisfy other packages' system

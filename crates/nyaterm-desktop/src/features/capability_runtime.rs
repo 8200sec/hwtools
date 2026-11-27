@@ -340,7 +340,7 @@ impl NyaTermApp {
                 executed: success,
                 blocked: !success,
                 source: Some("native".into()),
-                client: Some("NyaTerm Native Agent".into()),
+                client: Some("hwtools Native Agent".into()),
                 capability: Some(capability.into()),
                 session_id: None,
                 permission_mode: Some(permission_mode),

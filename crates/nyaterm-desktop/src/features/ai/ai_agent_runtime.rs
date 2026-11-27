@@ -204,7 +204,7 @@ impl NyaTermApp {
                 operation_id: None,
                 id: execution_id.clone(),
                 owner: format!("ai-session:{}", self.ai.chat_session_id()),
-                source: "NyaTerm Agent".into(),
+                source: "hwtools Agent".into(),
                 track_insertion: true,
                 session_id: terminal_session_id.into(),
                 command: card.command.clone(),

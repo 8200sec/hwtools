@@ -189,7 +189,7 @@ impl NavItem {
     pub(crate) fn is_left_panel(self) -> bool {
         matches!(
             self,
-            NavItem::Transfers
+            NavItem::Connections
                 | NavItem::Notes
                 | NavItem::Tunnels
                 | NavItem::NetworkTools
@@ -202,7 +202,7 @@ impl NavItem {
     pub(crate) fn is_right_panel(self) -> bool {
         matches!(
             self,
-            NavItem::Connections
+            NavItem::Transfers
                 | NavItem::AiAssistant
                 | NavItem::ActiveSessions
                 | NavItem::CommandHistory
@@ -404,7 +404,7 @@ impl Default for ActivityBarLayoutState {
     fn default() -> Self {
         let mut layout = Self {
             left_top: vec![
-                "fileExplorer".to_string(),
+                "savedConnections".to_string(),
                 "notes".to_string(),
                 "network".to_string(),
                 "securityAuth".to_string(),
@@ -415,7 +415,7 @@ impl Default for ActivityBarLayoutState {
                 "settings".to_string(),
             ],
             right_top: vec![
-                "savedConnections".to_string(),
+                "fileExplorer".to_string(),
                 "aiAssistant".to_string(),
                 "activeSessions".to_string(),
                 "commandHistory".to_string(),
@@ -451,6 +451,26 @@ impl ActivityBarLayoutState {
             hidden_items: settings.ui_activity_bar_hidden_items.clone(),
             show_labels: settings.ui_activity_bar_show_labels,
         };
+        // Swap only the file-management and saved-connection entries for
+        // existing profiles that still have the original default placement.
+        // Other activity-bar entries and their ordering remain untouched.
+        if let (Some((file_zone, file_index)), Some((connection_zone, connection_index))) = (
+            layout.find_entry("fileExplorer"),
+            layout.find_entry("savedConnections"),
+        ) {
+            let file_on_left = matches!(
+                file_zone,
+                ActivityBarZone::LeftTop | ActivityBarZone::LeftBottom
+            );
+            let connections_on_right = matches!(
+                connection_zone,
+                ActivityBarZone::RightTop | ActivityBarZone::RightBottom
+            );
+            if file_on_left && connections_on_right {
+                layout.zone_mut(file_zone)[file_index] = "savedConnections".into();
+                layout.zone_mut(connection_zone)[connection_index] = "fileExplorer".into();
+            }
+        }
         layout.ensure_plugin_entry();
         layout.ensure_remote_monitor_entries();
         layout.ensure_host_tool_entries();
@@ -864,7 +884,11 @@ mod tests {
     #[test]
     fn activity_bar_entry_side_follows_current_layout() {
         let mut layout = ActivityBarLayoutState::default();
-        assert_eq!(layout.side_for_entry("fileExplorer"), Some(PanelSide::Left));
+        assert_eq!(layout.side_for_entry("fileExplorer"), Some(PanelSide::Right));
+        assert_eq!(
+            layout.side_for_entry("savedConnections"),
+            Some(PanelSide::Left)
+        );
 
         layout.left_top.retain(|id| id != "fileExplorer");
         layout.right_bottom.push("fileExplorer".to_string());
@@ -875,7 +899,7 @@ mod tests {
         );
         assert_eq!(
             layout.first_panel_on_side(PanelSide::Right),
-            Some(NavItem::Connections)
+            Some(NavItem::Transfers)
         );
         assert_eq!(layout.side_for_entry("missing"), None);
     }
@@ -912,7 +936,7 @@ mod tests {
                 .map(String::as_str)
                 .collect::<Vec<_>>(),
             [
-                "savedConnections",
+                "fileExplorer",
                 "aiAssistant",
                 "activeSessions",
                 "commandHistory",

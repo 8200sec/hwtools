@@ -348,7 +348,7 @@ impl NyaTermApp {
                         connection_id: format!("native:{run_id}"),
                         request_id: format!("native:{run_id}:{}", call.id),
                         generation: String::new(),
-                        client: "NyaTerm Native Agent".into(),
+                        client: "hwtools Native Agent".into(),
                         permission_mode: nyaterm_core::AiPermissionMode::Confirm,
                         scope,
                         tool: call.tool.name().into(),

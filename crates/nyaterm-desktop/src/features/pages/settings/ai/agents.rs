@@ -246,7 +246,7 @@ impl SettingsPanel {
         }
         let default_agent = self.form_select_control(
             "ai-default-agent",
-            std::iter::once(NyaSelectOption::new("nyaterm", "NyaTerm"))
+            std::iter::once(NyaSelectOption::new("nyaterm", "hwtools"))
                 .chain(
                     nyaterm_core::ai::external_agents::profiles(&settings)
                         .iter()

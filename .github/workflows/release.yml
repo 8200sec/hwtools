@@ -103,7 +103,11 @@ jobs:
           if [[ "${GITHUB_REF_TYPE}" == 'tag' ]]; then
             tag="${GITHUB_REF_NAME}"
             version="${tag#v}"
-            publish='true'
+            # Forks publish their GitHub source release directly; upstream's
+            # artifact/downstream publishing jobs require project secrets.
+            if [[ "${GITHUB_REPOSITORY}" == 'nyakang/nyaterm' ]]; then
+              publish='true'
+            fi
           else
             version="${INPUT_VERSION#v}"
             version="${version:-${workspace_version}}"

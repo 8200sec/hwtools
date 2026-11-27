@@ -160,6 +160,7 @@ impl NyaTermApp {
                 SettingsTab::Transfer => SettingsSectionPresentation::Transfer,
                 SettingsTab::Security => SettingsSectionPresentation::Security,
                 SettingsTab::SyncBackup => SettingsSectionPresentation::SyncBackup,
+                SettingsTab::VersionInfo => SettingsSectionPresentation::VersionInfo,
             },
         }
     }

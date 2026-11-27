@@ -459,7 +459,11 @@ impl NyaTermApp {
                 .icon("icons/menu/article.svg")
                 .command(TitleMenuCommand::ViewLogs),
             TitleMenuDefinition::separator(),
-            TitleMenuDefinition::action(format!("{} NyaTerm", t!("menu.about")))
+            TitleMenuDefinition::action(format!(
+                "{} {}",
+                t!("menu.about"),
+                nyaterm_core::app_identity::AppFlavor::current().display_name()
+            ))
                 .icon("icons/menu/info.svg")
                 .command(TitleMenuCommand::About),
         ]);

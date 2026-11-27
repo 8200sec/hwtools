@@ -644,7 +644,7 @@ impl NyaTermApp {
             30_000
         };
         let source = match &request.caller {
-            CapabilityCaller::Native { .. } => "NyaTerm Agent".into(),
+            CapabilityCaller::Native { .. } => "hwtools Agent".into(),
             CapabilityCaller::Mcp => request.client.clone(),
         };
         args.session_id = Some(session_id.clone());

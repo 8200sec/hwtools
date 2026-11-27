@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use gpui::{
     AnimationExt, AnyElement, Hsla, Img, IntoElement, SharedString, Svg, div, img,
-    linear_color_stop, linear_gradient, prelude::*, px, rgb, svg,
+    prelude::*, px, rgb, svg,
 };
 
 use super::{IconDef, file_entry_icon};
@@ -79,28 +79,9 @@ pub fn color_icon(path: &'static str, size_px: f32) -> Img {
     img(path).size(px(size_px)).flex_none()
 }
 
-/// Theme-colored NyaTerm application icon, matching the Tauri logo composition.
-pub fn nyaterm_app_icon(palette: ThemePalette, size_px: f32) -> impl IntoElement {
-    div()
-        .size(px(size_px))
-        .flex_none()
-        .overflow_hidden()
-        .rounded(px(size_px * 0.1875))
-        .flex()
-        .items_center()
-        .justify_center()
-        .bg(linear_gradient(
-            135.,
-            linear_color_stop(rgb(palette.primary), 0.),
-            linear_color_stop(rgb(palette.primary_hover), 1.),
-        ))
-        .child(
-            svg()
-                .size(px(size_px))
-                .flex_none()
-                .path("icons/logo.svg")
-                .text_color(rgb(0xffffff)),
-        )
+/// Full-color hwtools application icon used by branded application surfaces.
+pub fn nyaterm_app_icon(_palette: ThemePalette, size_px: f32) -> impl IntoElement {
+    color_icon("color/hwtools-icon-64.png", size_px)
 }
 
 /// Activity-bar icon.
@@ -108,8 +89,8 @@ pub fn activity_icon(path: &'static str, color: Hsla, size_px: f32) -> AnyElemen
     mono_icon(path, color, size_px).into_any_element()
 }
 
-/// Faded NyaTerm logo used by empty workspace (Tauri EmptyWorkspaceState).
-pub fn nyaterm_logo_mark(palette: ThemePalette, size_px: f32, opacity: f32) -> impl IntoElement {
+/// Faded hwtools logo used by the empty workspace.
+pub fn nyaterm_logo_mark(_palette: ThemePalette, size_px: f32, opacity: f32) -> impl IntoElement {
     div()
         .size(px(size_px))
         .flex_none()
@@ -117,11 +98,7 @@ pub fn nyaterm_logo_mark(palette: ThemePalette, size_px: f32, opacity: f32) -> i
         .flex()
         .items_center()
         .justify_center()
-        .child(mono_icon(
-            "icons/logo.svg",
-            rgb(palette.text_muted).into(),
-            size_px,
-        ))
+        .child(color_icon("color/hwtools-icon-64.png", size_px))
 }
 
 /// Paint a resolved [`IconDef`], honoring whichever element the asset needs.

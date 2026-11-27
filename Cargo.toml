@@ -51,11 +51,11 @@ resolver = "3"
 exclude = ["temp", "examples/plugins/guests"]
 
 [workspace.package]
-version = "2.0.8"
+version = "1.0.0"
 edition = "2024"
 authors = ["Kang"]
 license = "Apache-2.0"
-repository = "https://github.com/nyakang/nyaterm"
+repository = "https://github.com/8200sec/hwtools"
 
 [workspace.dependencies]
 nyaterm-native-protocol = { git = "https://github.com/nyakang/nyaterm-plugins", rev = "3416b424ee7730fb9076a37049b3ac015d542a5d" }

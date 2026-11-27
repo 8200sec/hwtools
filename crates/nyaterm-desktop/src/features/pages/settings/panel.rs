@@ -14,6 +14,7 @@ use crate::models::{
     GithubGistAuthState, KeywordHighlightEditorField, KeywordMatchOption, SettingsTab,
     SnapshotPasswordPromptState, TranslationSecretDraft,
 };
+use crate::features::pages::settings::{settings_form_row, settings_form_section};
 use crate::theme::ThemePalette;
 use gpui::{
     AnyElement, AppContext as _, Context, Entity, FocusHandle, Focusable, FontWeight,
@@ -63,6 +64,7 @@ pub(in crate::features) enum SettingsSectionPresentation {
     Transfer,
     Security,
     SyncBackup,
+    VersionInfo,
 }
 
 #[derive(Clone)]
@@ -125,6 +127,7 @@ impl SettingsSnapshot {
             | SettingsTab::TerminalGeneral
             | SettingsTab::Search
             | SettingsTab::Security => self.settings == other.settings,
+            SettingsTab::VersionInfo => true,
         }
     }
 }
@@ -1222,6 +1225,75 @@ impl Render for SettingsPanel {
 }
 
 impl SettingsPanel {
+    fn version_info_section(&self) -> impl IntoElement {
+        let palette = self.theme_palette();
+        let subtle = palette.text_dimmed;
+        let release_notes = div()
+            .flex()
+            .flex_col()
+            .gap_2()
+            .px_4()
+            .py_4()
+            .child(div().text_color(rgb(palette.text)).child(t!("settings.versionReleaseSummary")))
+            .child(div().text_color(rgb(subtle)).child(t!("settings.versionFeatureBrand")))
+            .child(div().text_color(rgb(subtle)).child(t!("settings.versionFeatureAssets")))
+            .child(div().text_color(rgb(subtle)).child(t!("settings.versionFeatureGpui")));
+        div()
+            .flex()
+            .flex_col()
+            .gap_3()
+            .child(settings_form_section(
+                palette,
+                Some(t!("settings.versionOverview").into()),
+                Some(t!("settings.versionOverviewDesc").into()),
+                div()
+                    .flex()
+                    .flex_col()
+                    .child(settings_form_row(
+                        palette,
+                        t!("settings.versionApplicationName"),
+                        None,
+                        div().text_color(rgb(palette.text)).child("hwtools"),
+                    ))
+                    .child(settings_form_row(
+                        palette,
+                        t!("settings.versionCurrentVersion"),
+                        None,
+                        div().text_color(rgb(palette.text)).child(format!("v{}", env!("CARGO_PKG_VERSION"))),
+                    ))
+                    .child(settings_form_row(
+                        palette,
+                        t!("settings.versionReleaseChannel"),
+                        None,
+                        div().text_color(rgb(palette.text)).child(t!("settings.versionStable")),
+                    ))
+                    .child(settings_form_row(
+                        palette,
+                        t!("settings.versionReleaseDate"),
+                        None,
+                        div().text_color(rgb(palette.text)).child("2026-11-28"),
+                    ))
+                    .child(settings_form_row(
+                        palette,
+                        t!("settings.versionPlatform"),
+                        None,
+                        div().text_color(rgb(palette.text)).child(format!("{} / {}", std::env::consts::OS, std::env::consts::ARCH)),
+                    )),
+            ))
+            .child(settings_form_section(
+                palette,
+                Some(t!("settings.versionReleaseNotes").into()),
+                None,
+                release_notes,
+            ))
+            .child(settings_form_section(
+                palette,
+                Some(t!("settings.versionSource").into()),
+                None,
+                div().px_4().py_3().text_color(rgb(palette.text)).child("github.com/8200sec/hwtools"),
+            ))
+    }
+
     fn settings_layout(
         &mut self,
         snapshot: &SettingsSnapshot,
@@ -1327,6 +1399,7 @@ impl SettingsPanel {
                 settings_nav_item(SettingsTab::Transfer),
                 settings_nav_item(SettingsTab::Security),
                 settings_nav_item(SettingsTab::SyncBackup),
+                settings_nav_item(SettingsTab::VersionInfo),
             ]),
         ]
     }
@@ -1356,6 +1429,7 @@ impl SettingsPanel {
             SettingsTab::Transfer => self.transfer_settings_section(cx).into_any_element(),
             SettingsTab::Security => self.security_settings_section(cx).into_any_element(),
             SettingsTab::SyncBackup => self.cloud_sync_settings_section(cx).into_any_element(),
+            SettingsTab::VersionInfo => self.version_info_section().into_any_element(),
         }
     }
 
@@ -1520,6 +1594,7 @@ fn settings_tab_nav_id(tab: SettingsTab) -> &'static str {
         SettingsTab::Transfer => "settings-tab-transfer",
         SettingsTab::Security => "settings-tab-security",
         SettingsTab::SyncBackup => "settings-tab-sync-backup",
+        SettingsTab::VersionInfo => "settings-tab-version-info",
     }
 }
 
@@ -1540,6 +1615,7 @@ fn settings_tab_from_nav_id(id: &str) -> Option<SettingsTab> {
         "settings-tab-transfer" => Some(SettingsTab::Transfer),
         "settings-tab-security" => Some(SettingsTab::Security),
         "settings-tab-sync-backup" => Some(SettingsTab::SyncBackup),
+        "settings-tab-version-info" => Some(SettingsTab::VersionInfo),
         _ => None,
     }
 }

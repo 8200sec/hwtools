@@ -1960,7 +1960,7 @@ fn agent_kind_label(kind: &AiAgentKind, choices: &[(AiAgentKind, String, bool)])
         return name.clone();
     }
     match kind {
-        AiAgentKind::Nyaterm => "NyaTerm",
+        AiAgentKind::Nyaterm => "hwtools",
         AiAgentKind::Acp(id) => return format!("ACP · {}", nyaterm_core::truncate_preview(id, 12)),
         AiAgentKind::Codex => "Codex",
         AiAgentKind::ClaudeCode => "Claude",

@@ -22,8 +22,8 @@ impl AppFlavor {
 
     pub fn display_name(self) -> &'static str {
         match self {
-            Self::Stable => "NyaTerm",
-            Self::Preview => "NyaTerm Preview",
+            Self::Stable => "hwtools",
+            Self::Preview => "hwtools Preview",
         }
     }
 
@@ -36,22 +36,22 @@ impl AppFlavor {
 
     pub fn desktop_id(self) -> &'static str {
         match self {
-            Self::Stable => "nyaterm",
-            Self::Preview => "nyaterm-preview",
+            Self::Stable => "hwtools",
+            Self::Preview => "hwtools-preview",
         }
     }
 
     pub fn macos_bundle_name(self) -> &'static str {
         match self {
-            Self::Stable => "NyaTerm.app",
-            Self::Preview => "NyaTerm Preview.app",
+            Self::Stable => "hwtools.app",
+            Self::Preview => "hwtools Preview.app",
         }
     }
 
     pub fn application_identifier(self) -> &'static str {
         match self {
-            Self::Stable => "com.kang.nyaterm",
-            Self::Preview => "com.kang.nyaterm.preview",
+            Self::Stable => "com.hwtools.app",
+            Self::Preview => "com.hwtools.app.preview",
         }
     }
 

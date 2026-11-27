@@ -149,9 +149,9 @@ pub(crate) fn run_if_requested() -> Option<anyhow::Result<()>> {
         let schemes: &[&str] = if nyaterm_core::app_identity::AppFlavor::current()
             == nyaterm_core::app_identity::AppFlavor::Stable
         {
-            &["nyaterm", "ssh", "telnet"]
+            &["hwtools", "nyaterm", "ssh", "telnet"]
         } else {
-            &["nyaterm-preview"]
+            &["hwtools-preview", "nyaterm-preview"]
         };
         for scheme in schemes {
             if install {
@@ -160,7 +160,7 @@ pub(crate) fn run_if_requested() -> Option<anyhow::Result<()>> {
                 unregister(root.0, scheme, &executable)?;
             }
         }
-        let document = if schemes[0] == "nyaterm" {
+        let document = if schemes[0] == "hwtools" {
             "NyaTerm.SpiceConnection"
         } else {
             "NyaTerm.Preview.SpiceConnection"

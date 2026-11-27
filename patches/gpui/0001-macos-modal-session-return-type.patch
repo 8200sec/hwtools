@@ -1,0 +1,15 @@
+diff --git a/crates/gpui_macos/src/window.rs b/crates/gpui_macos/src/window.rs
+--- a/crates/gpui_macos/src/window.rs
++++ b/crates/gpui_macos/src/window.rs
+@@ -683,7 +683,7 @@
+-fn end_modal_session(session: *mut AnyObject) {
++fn end_modal_session(session: objc2_app_kit::NSModalSession) {
+@@ -708,7 +708,7 @@
+-            let session = address as *mut AnyObject;
++            let session = address as objc2_app_kit::NSModalSession;
+@@ -783,7 +783,7 @@
+-    modal_session: Option<*mut AnyObject>,
++    modal_session: Option<objc2_app_kit::NSModalSession>,
+@@ -1416,7 +1416,7 @@
+-                    let session: *mut AnyObject =
++                    let session: objc2_app_kit::NSModalSession =

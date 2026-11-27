@@ -47,6 +47,7 @@ __pycache__/
 
 # Rust / native app
 target/
+.demo-runtime/
 /artifacts/
 /data/
 nyaterm-portable

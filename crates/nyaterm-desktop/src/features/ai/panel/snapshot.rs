@@ -323,7 +323,7 @@ impl NyaTermApp {
             agent_kind,
             reasoning_effort: self.ai.settings_config().default_reasoning_effort.clone(),
             reasoning_choices,
-            agent_choices: std::iter::once((AiAgentKind::Nyaterm, "NyaTerm".to_owned(), true))
+            agent_choices: std::iter::once((AiAgentKind::Nyaterm, "hwtools".to_owned(), true))
                 .chain(profiles(self.ai.settings_config()).iter().map(|p| {
                     (
                         p.agent_kind(),

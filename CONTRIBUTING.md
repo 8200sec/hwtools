@@ -97,6 +97,13 @@ helpers first when the smoke test includes those protocols:
 cargo build -p nyaterm-rdp-helper -p nyaterm-vnc-helper --locked
 ```
 
+On macOS, use `python3 scripts/dev/build_hwtools.py run` when building this
+fork. It applies the tracked GPUI modal-session ABI fix to the exact pinned
+Cargo checkout, cleans that crate's cached artifact so Cargo recompiles it, and
+then starts the application. Use `python3 scripts/dev/build_hwtools.py build`
+to build without launching it. This is required for modal editor and utility
+windows until the fix is merged into the pinned GPUI fork revision.
+
 The full workspace and application checks may need platform-native GPUI, PTY,
 serial, clipboard, and window-system dependencies.
 

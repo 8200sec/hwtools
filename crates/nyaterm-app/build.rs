@@ -71,11 +71,11 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "FileDescription", "NyaTerm\0"
-            VALUE "ProductName", "NyaTerm\0"
+            VALUE "FileDescription", "hwtools\0"
+            VALUE "ProductName", "hwtools\0"
             VALUE "FileVersion", "{dotted}\0"
             VALUE "ProductVersion", "{version}\0"
-            VALUE "InternalName", "nyaterm\0"
+            VALUE "InternalName", "hwtools\0"
             VALUE "OriginalFilename", "NyaTerm.exe\0"
         END
     END

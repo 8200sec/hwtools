@@ -1,7 +1,6 @@
 # macOS application icon
 
-`icon.icns` is copied unchanged from `src-tauri/icons-macos/icon.icns` in
-[486978d5d375cd433cf1be61d892ed48aa5d59f0](https://github.com/nyakang/nyaterm/commit/486978d5d375cd433cf1be61d892ed48aa5d59f0).
-Its transparent margins keep the artwork at the macOS Dock and Launchpad visual
-size. `scripts/release/package_native.py` uses it only for macOS bundles; the
-cross-platform icons remain in `../icons/`.
+`icon.icns` is generated from the hwtools 512×512 brand image in
+`../icons/512x512.png`. `scripts/release/package_native.py` uses it for macOS
+application bundles; the matching PNG and ICO variants in `../icons/` serve
+Linux and Windows packages.

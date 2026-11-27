@@ -898,8 +898,8 @@ impl Default for AppSettingsSummary {
             ui_serial_send_height: 180,
             ui_serial_send_clear_after_send: false,
             ui_serial_send_visible: false,
-            ui_active_left_panel: Some("fileExplorer".to_string()),
-            ui_active_right_panel: Some("savedConnections".to_string()),
+            ui_active_left_panel: Some("savedConnections".to_string()),
+            ui_active_right_panel: Some("fileExplorer".to_string()),
             ui_left_panel_collapsed: false,
             ui_right_panel_collapsed: false,
             ui_activity_bar_left_top: default_activity_left_top(),
@@ -984,7 +984,7 @@ impl Default for AppSettingsSummary {
 
 fn default_activity_left_top() -> Vec<String> {
     vec![
-        "fileExplorer".to_string(),
+        "savedConnections".to_string(),
         "notes".to_string(),
         "network".to_string(),
         "securityAuth".to_string(),
@@ -1001,7 +1001,7 @@ fn default_activity_left_bottom() -> Vec<String> {
 
 fn default_activity_right_top() -> Vec<String> {
     vec![
-        "savedConnections".to_string(),
+        "fileExplorer".to_string(),
         "aiAssistant".to_string(),
         "activeSessions".to_string(),
         "commandHistory".to_string(),

@@ -12,6 +12,18 @@ are preserved from the original changelog and may retain historical release date
 The documentation site publishes the same releases in English and Simplified Chinese
 in `docs-site/src/data/changelogData.ts`; update both locations when preparing a release.
 
+## [v1.0.0] — 2026-11-28
+
+### Added
+
+- **hwtools:** Add a Version Info page in Settings for the initial release.
+- **branding:** Apply the hwtools name and supplied animal logo to native application icons.
+- **navigation:** Swap only the Assets and File Manager menu positions.
+
+### Fixed
+
+- **macOS:** Include a reproducible GPUI modal-session fix for asset editing and Quick Commands windows.
+
 ## [Unreleased]
 
 ### Added
