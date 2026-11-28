@@ -3480,7 +3480,7 @@
     "versionStable": "안정 버전",
     "versionReleaseDate": "릴리스 날짜",
     "versionPlatform": "플랫폼",
-    "versionReleaseNotes": "v1.0.0 릴리스 노트",
+    "versionReleaseNotes": "v1.0.1 릴리스 노트",
     "versionReleaseSummary": "NyaTerm 프로젝트를 기반으로 한 hwtools의 첫 정식 릴리스입니다.",
     "versionFeatureBrand": "앱 이름을 hwtools로 바꾸고 제공된 마스코트 로고를 적용했습니다.",
     "versionFeatureAssets": "저장된 연결과 파일 관리 메뉴만 서로 바꾸고 다른 메뉴는 그대로 유지했습니다.",

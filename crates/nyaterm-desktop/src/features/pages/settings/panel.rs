@@ -1234,10 +1234,15 @@ impl SettingsPanel {
             .gap_2()
             .px_4()
             .py_4()
-            .child(div().text_color(rgb(palette.text)).child(t!("settings.versionReleaseSummary")))
-            .child(div().text_color(rgb(subtle)).child(t!("settings.versionFeatureBrand")))
-            .child(div().text_color(rgb(subtle)).child(t!("settings.versionFeatureAssets")))
-            .child(div().text_color(rgb(subtle)).child(t!("settings.versionFeatureGpui")));
+            .child(div().text_color(rgb(palette.text)).child("hwtools 是一个围绕远程终端工作流设计的桌面客户端。"))
+            .child(div().text_color(rgb(subtle)).child("它以 Tauri + React 构建前端界面，以 Rust 负责 SSH、SFTP、会话管理、隧道、认证、AI 能力、云同步与配置持久化，让你在同一个工作区中处理远程服务器、本地 shell、串口设备和网络辅助能力。"))
+            .child(div().mt_2().text_color(rgb(palette.text)).child("应用场景："))
+            .child(div().text_color(rgb(subtle)).child("• 同时维护多台 SSH 主机"))
+            .child(div().text_color(rgb(subtle)).child("• 在本地终端、Telnet、串口设备之间切换排障"))
+            .child(div().text_color(rgb(subtle)).child("• 边看终端输出边操作远程文件"))
+            .child(div().text_color(rgb(subtle)).child("• 为常用运维命令、登录流程和跳板机链路做标准化配置"))
+            .child(div().text_color(rgb(subtle)).child("• 使用 OTP、录制、资源监控、自动上传、AI 辅助、跨设备配置同步或本地加密备份等增强能力"))
+            .child(div().text_color(rgb(subtle)).child("• 从 Xshell、MobaXterm、WindTerm 或 hwtools 备份文件快速迁移现有配置"));
         div()
             .flex()
             .flex_col()
@@ -1285,12 +1290,6 @@ impl SettingsPanel {
                 Some(t!("settings.versionReleaseNotes").into()),
                 None,
                 release_notes,
-            ))
-            .child(settings_form_section(
-                palette,
-                Some(t!("settings.versionSource").into()),
-                None,
-                div().px_4().py_3().text_color(rgb(palette.text)).child("github.com/8200sec/hwtools"),
             ))
     }
 

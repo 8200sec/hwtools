@@ -3480,7 +3480,7 @@
     "versionStable": "稳定版",
     "versionReleaseDate": "发布日期",
     "versionPlatform": "运行平台",
-    "versionReleaseNotes": "v1.0.0 版本说明",
+    "versionReleaseNotes": "v1.0.1 版本说明",
     "versionReleaseSummary": "hwtools 首个正式版本，基于 NyaTerm 项目。",
     "versionFeatureBrand": "应用名称更新为 hwtools，并使用提供的动物头像 logo。",
     "versionFeatureAssets": "互换资产/已保存连接与文件管理入口，其它菜单位置保持不变。",

@@ -24,6 +24,13 @@ in `docs-site/src/data/changelogData.ts`; update both locations when preparing a
 
 - **macOS:** Include a reproducible GPUI modal-session fix for asset editing and Quick Commands windows.
 
+## [v1.0.1] — 2026-11-28
+
+### Changed
+
+- **version info:** Replace the brief first-release notes with hwtools product description and use cases; remove the source-code section.
+- **release:** Publish hwtools v1.0.1 for macOS as a DMG installer.
+
 ## [Unreleased]
 
 ### Added

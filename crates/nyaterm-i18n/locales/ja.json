@@ -3480,7 +3480,7 @@
     "versionStable": "安定版",
     "versionReleaseDate": "リリース日",
     "versionPlatform": "プラットフォーム",
-    "versionReleaseNotes": "v1.0.0 リリースノート",
+    "versionReleaseNotes": "v1.0.1 リリースノート",
     "versionReleaseSummary": "NyaTerm プロジェクトを基にした hwtools の最初の正式リリースです。",
     "versionFeatureBrand": "アプリ名を hwtools に変更し、提供されたマスコットロゴを採用しました。",
     "versionFeatureAssets": "保存済み接続とファイル管理の項目を入れ替え、他のメニューはそのままにしました。",

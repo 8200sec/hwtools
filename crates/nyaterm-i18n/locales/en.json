@@ -3480,7 +3480,7 @@
     "versionStable": "Stable",
     "versionReleaseDate": "Release date",
     "versionPlatform": "Platform",
-    "versionReleaseNotes": "v1.0.0 release notes",
+    "versionReleaseNotes": "v1.0.1 release notes",
     "versionReleaseSummary": "The first hwtools release, based on the NyaTerm project.",
     "versionFeatureBrand": "hwtools name and supplied mascot logo.",
     "versionFeatureAssets": "Swapped the saved-connections and file-management entries; other menus stay in place.",
