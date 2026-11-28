@@ -41,6 +41,13 @@ impl AppFlavor {
         }
     }
 
+    /// Data markers are persisted with the original NyaTerm id. Stable hwtools
+    /// continues that application's data lineage, so it must accept the legacy
+    /// marker while new installations use the hwtools id.
+    pub fn accepts_data_marker(self, marker: &str) -> bool {
+        marker == self.desktop_id() || (self == Self::Stable && marker == "nyaterm")
+    }
+
     pub fn macos_bundle_name(self) -> &'static str {
         match self {
             Self::Stable => "hwtools.app",

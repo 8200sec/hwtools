@@ -471,7 +471,7 @@ pub fn prepare_switch(
     let is_install_dir = target == install_dir;
     let mode = match marker {
         Some(marker) => {
-            if marker.flavor != flavor.desktop_id() {
+            if !flavor.accepts_data_marker(&marker.flavor) {
                 return Err(DataDirectoryError::ForeignData(target));
             }
             SwitchMode::Adopt
@@ -655,7 +655,7 @@ fn validate_directory(
     }
     probe_writable(data_dir)?;
     if let Some(marker) = read_marker(data_dir)?
-        && marker.flavor != flavor.desktop_id()
+        && !flavor.accepts_data_marker(&marker.flavor)
     {
         return Err(DataDirectoryError::ForeignData(data_dir.to_path_buf()));
     }
@@ -670,7 +670,7 @@ pub fn ensure_data_marker(data_dir: &Path, flavor: AppFlavor) -> Result<(), Data
         source,
     })?;
     if let Some(marker) = read_marker(data_dir)? {
-        if marker.flavor != flavor.desktop_id() {
+        if !flavor.accepts_data_marker(&marker.flavor) {
             return Err(DataDirectoryError::ForeignData(data_dir.into()));
         }
         return Ok(());
