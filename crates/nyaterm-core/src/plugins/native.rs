@@ -18,6 +18,12 @@ pub const MAX_MANIFEST_BYTES: u64 = 1024 * 1024;
 pub const TARGET: &str = env!("NYATERM_COMPONENT_TARGET");
 pub const PUBLIC_KEY: &str = "RWSZPSpWBhqvgoiKJDtMwSvT1VUNZFVd4bU6qiNFGMYMAcM91M5b1bSb";
 
+/// Native helpers currently target the NyaTerm 2.0.8 host API baseline.
+/// Keep this separate from hwtools' product version, which is independently
+/// versioned after the fork. Component manifests still enforce this range and
+/// the exact IPC version, target, and runtime below.
+pub const NATIVE_COMPONENT_HOST_VERSION: &str = "2.0.8";
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum NativeComponentId {

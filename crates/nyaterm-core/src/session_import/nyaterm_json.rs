@@ -207,14 +207,14 @@ fn default_serial_backspace_mode() -> String {
 
 pub(super) fn parse_nyaterm_json_content(content: &str) -> AppResult<PreparedSessionImport> {
     let file: NyatermJsonImportFile = serde_json::from_str(content)
-        .map_err(|e| AppError::Config(format!("Invalid NyaTerm JSON: {e}")))?;
+        .map_err(|e| AppError::Config(format!("Invalid hwtools/NyaTerm JSON: {e}")))?;
     prepare_nyaterm_json_import(file)
 }
 
 fn prepare_nyaterm_json_import(file: NyatermJsonImportFile) -> AppResult<PreparedSessionImport> {
     if file.version != 1 {
         return Err(AppError::Config(format!(
-            "Unsupported NyaTerm JSON import version: {}",
+            "Unsupported hwtools/NyaTerm JSON import version: {}",
             file.version
         )));
     }

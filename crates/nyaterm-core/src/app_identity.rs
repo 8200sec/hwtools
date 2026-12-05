@@ -45,7 +45,8 @@ impl AppFlavor {
     /// continues that application's data lineage, so it must accept the legacy
     /// marker while new installations use the hwtools id.
     pub fn accepts_data_marker(self, marker: &str) -> bool {
-        marker == self.desktop_id() || (self == Self::Stable && marker == "nyaterm")
+        marker == self.desktop_id()
+            || (self == Self::Stable && matches!(marker, "nyaterm" | "hwtools"))
     }
 
     pub fn macos_bundle_name(self) -> &'static str {

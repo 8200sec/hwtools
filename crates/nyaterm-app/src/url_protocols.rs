@@ -104,7 +104,7 @@ fn command(executable: &Path) -> String {
     format!("\"{}\" \"%1\"", executable.display())
 }
 fn register(root: HKEY, scheme: &str, executable: &Path) -> std::io::Result<()> {
-    set(root, scheme, "", "URL:NyaTerm Protocol")?;
+    set(root, scheme, "", "URL:hwtools Protocol")?;
     set(root, scheme, "URL Protocol", "")?;
     set(
         root,

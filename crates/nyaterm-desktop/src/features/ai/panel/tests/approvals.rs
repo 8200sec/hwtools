@@ -54,7 +54,7 @@ fn queue_native_approval(
         connection_id: format!("native:{run_id}"),
         request_id: request_id.clone(),
         generation: String::new(),
-        client: "NyaTerm Native Agent".into(),
+        client: "hwtools Native Agent".into(),
         permission_mode: AiPermissionMode::Confirm,
         scope,
         tool: tool_name.into(),

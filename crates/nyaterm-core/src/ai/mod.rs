@@ -1392,7 +1392,7 @@ pub fn agent_system_prompt(language: &str) -> &'static str {
 
 fn request_system_prompt(request: &AiChatRequest) -> &'static str {
     if request.options.connectivity_test {
-        return "You are NyaTerm's terminal AI connectivity check. Reply with OK only; do not suggest or run commands.";
+        return "You are hwtools' terminal AI connectivity check. Reply with OK only; do not suggest or run commands.";
     }
     if request.mode == AiMode::Agent && request.options.agent_json_protocol {
         return prompts::json_system(request);

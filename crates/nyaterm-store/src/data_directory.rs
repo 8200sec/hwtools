@@ -411,11 +411,11 @@ fn io_error(action: &'static str, path: &Path, source: std::io::Error) -> DataDi
     }
 }
 
-/// Turns a directory picked by the user into NyaTerm's data directory.
+/// Turns a directory picked by the user into hwtools' data directory.
 ///
 /// Users pick a parent folder; the data lives in the flavor's `.nyaterm`
 /// child. A picked folder that already is that directory, or that already
-/// holds NyaTerm data files, is used as-is so it never nests twice.
+/// holds hwtools data files, is used as-is so it never nests twice.
 pub fn resolve_picked_data_dir(picked: &Path, flavor: AppFlavor) -> PathBuf {
     let dir_name = flavor.config_directory_name();
     let already_named = picked

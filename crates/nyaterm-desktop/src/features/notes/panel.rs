@@ -760,7 +760,7 @@ mod tests {
                     folders: vec![NoteFolder {
                         id: "folder-1".into(),
                         parent_id: None,
-                        name: "NyaTerm".into(),
+                        name: "hwtools".into(),
                         sort_order: 0,
                         created_at_ms: 1,
                         updated_at_ms: 1,

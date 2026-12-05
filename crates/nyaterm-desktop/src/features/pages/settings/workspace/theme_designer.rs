@@ -1442,7 +1442,7 @@ fn theme_preview(p: ThemePalette, name: &str) -> AnyElement {
         .child(
             div()
                 .text_color(rgb(p.terminal_fg_intense.unwrap_or(p.terminal_fg)))
-                .child("NyaTerm — UTF-8 你好"),
+                .child("hwtools — UTF-8 你好"),
         )
         .child(
             div()

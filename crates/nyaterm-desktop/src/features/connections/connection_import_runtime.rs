@@ -76,7 +76,7 @@ enum PreparedConnectionImport {
 impl ConnectionImportSource {
     fn prompt_label(self) -> Cow<'static, str> {
         match self {
-            Self::NyatermBackup => Cow::Borrowed("Import NyaTerm backup"),
+            Self::NyatermBackup => Cow::Borrowed("Import hwtools backup"),
             Self::Xshell => Cow::Borrowed("Import Xshell .xts sessions"),
             Self::MobaXterm => Cow::Borrowed("Import MobaXterm .mxtsessions or .ini"),
             Self::WindTerm => Cow::Borrowed("Import WindTerm .sessions file"),
@@ -85,13 +85,13 @@ impl ConnectionImportSource {
             Self::Termius => Cow::Borrowed("Import Termius IndexedDB directory"),
             Self::SshConfig => t!("savedConnections.importSshConfigPrompt"),
             Self::Electerm => Cow::Borrowed("Import Electerm bookmarks JSON"),
-            Self::NyatermJson => Cow::Borrowed("Import NyaTerm sessions JSON"),
+            Self::NyatermJson => Cow::Borrowed("Import hwtools sessions JSON"),
         }
     }
 
     fn selecting_status(self) -> Cow<'static, str> {
         match self {
-            Self::NyatermBackup => Cow::Borrowed("selecting NyaTerm backup"),
+            Self::NyatermBackup => Cow::Borrowed("selecting hwtools backup"),
             Self::Xshell => Cow::Borrowed("selecting Xshell session import file"),
             Self::MobaXterm => Cow::Borrowed("selecting MobaXterm session import file"),
             Self::WindTerm => Cow::Borrowed("selecting WindTerm session import file"),
@@ -100,7 +100,7 @@ impl ConnectionImportSource {
             Self::Termius => Cow::Borrowed("selecting Termius IndexedDB directory"),
             Self::SshConfig => t!("savedConnections.importSshConfigSelecting"),
             Self::Electerm => Cow::Borrowed("selecting Electerm bookmarks JSON"),
-            Self::NyatermJson => Cow::Borrowed("selecting NyaTerm session JSON"),
+            Self::NyatermJson => Cow::Borrowed("selecting hwtools session JSON"),
         }
     }
 

@@ -489,7 +489,7 @@ async fn exchange(
             legacy_session_id,
         } => (text, model, binding, legacy_session_id),
     };
-    let server = server.ok_or(AgentError::Configuration("NyaTerm MCP is required"))?;
+    let server = server.ok_or(AgentError::Configuration("hwtools MCP is required"))?;
     // Private-protocol histories have no evidence of strict launch policy. Preserve them
     // as readable transcripts and require an explicit new conversation from their text.
     if legacy_session_id.is_some() {

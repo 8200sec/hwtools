@@ -260,7 +260,7 @@ impl UpdateStore {
                                 info.current_version, info.latest_version
                             )
                         } else {
-                            format!("NyaTerm is up to date ({})", info.current_version)
+                            format!("hwtools is up to date ({})", info.current_version)
                         };
                         self.assign_phase(if info.available {
                             UpdatePhase::Available

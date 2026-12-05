@@ -382,7 +382,7 @@ mod gpui_cleanup_tests {
             };
             assert!(
                 weak.upgrade().is_none(),
-                "test window retained its NyaTermApp"
+                "test window retained its hwtools app"
             );
             assert!(
                 !root.path().exists(),

@@ -149,8 +149,8 @@ impl NativeIndex {
 
 #[cfg(test)]
 mod tests {
-    use crate::plugins::native::NativeComponentId;
     use crate::plugins::native::catalog::{NativeIndex, NativeRelease};
+    use crate::plugins::native::{NATIVE_COMPONENT_HOST_VERSION, NativeComponentId};
 
     fn release(version: &str) -> NativeRelease {
         NativeRelease {
@@ -189,6 +189,26 @@ mod tests {
             )
             .unwrap();
         assert_eq!(chosen.version, "1.2.0");
+        assert!(
+            index
+                .select(
+                    NativeComponentId::Vnc,
+                    NATIVE_COMPONENT_HOST_VERSION,
+                    &chosen.target,
+                    &chosen.runtime
+                )
+                .is_some()
+        );
+        assert!(
+            index
+                .select(
+                    NativeComponentId::Vnc,
+                    env!("CARGO_PKG_VERSION"),
+                    &chosen.target,
+                    &chosen.runtime
+                )
+                .is_none()
+        );
         assert!(
             index
                 .select(

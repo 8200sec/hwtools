@@ -2,7 +2,9 @@ use std::io::Read;
 
 use minisign_verify::{PublicKey, Signature};
 use nyaterm_core::plugins::native::catalog::{MAX_INDEX_BYTES, NativeIndex, NativeRelease};
-use nyaterm_core::plugins::native::{NativeComponentId, PUBLIC_KEY, RUNTIME, TARGET};
+use nyaterm_core::plugins::native::{
+    NATIVE_COMPONENT_HOST_VERSION, NativeComponentId, PUBLIC_KEY, RUNTIME, TARGET,
+};
 use nyaterm_core::plugins::{ErrorCode, PluginError, PluginResult};
 
 use crate::native::client;
@@ -77,7 +79,7 @@ pub(super) fn select(
         PUBLIC_KEY,
     )?;
     index
-        .select(id, env!("CARGO_PKG_VERSION"), TARGET, RUNTIME)
+        .select(id, NATIVE_COMPONENT_HOST_VERSION, TARGET, RUNTIME)
         .cloned()
         .ok_or_else(|| {
             PluginError::new(
@@ -139,7 +141,29 @@ mod tests {
         let raw = include_bytes!("../../tests/fixtures/native/index.json");
         let signature = include_bytes!("../../tests/fixtures/native/index.minisig");
         let key = include_str!("../../tests/fixtures/native/public-key.txt");
-        assert_eq!(parse(raw, signature, key).unwrap().releases.len(), 1);
+        let index = parse(raw, signature, key).unwrap();
+        assert_eq!(index.releases.len(), 1);
+        let release = &index.releases[0];
+        assert!(
+            index
+                .select(
+                    release.component,
+                    nyaterm_core::plugins::native::NATIVE_COMPONENT_HOST_VERSION,
+                    &release.target,
+                    &release.runtime,
+                )
+                .is_some()
+        );
+        assert!(
+            index
+                .select(
+                    release.component,
+                    env!("CARGO_PKG_VERSION"),
+                    &release.target,
+                    &release.runtime,
+                )
+                .is_none()
+        );
         let mut changed = raw.to_vec();
         changed.push(b' ');
         assert!(parse(&changed, signature, key).is_err());

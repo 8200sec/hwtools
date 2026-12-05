@@ -186,8 +186,9 @@ mod tests {
             .check()
             .unwrap();
         for (instance, class) in [
-            ("nyaterm", "NyaTerm"),
-            ("nyaterm-preview", "NyaTerm Preview"),
+            ("hwtools", "hwtools"),
+            ("nyaterm", "hwtools"),
+            ("nyaterm-preview", "hwtools Preview"),
         ] {
             set_window_class(&window, instance, class);
             let property = connection

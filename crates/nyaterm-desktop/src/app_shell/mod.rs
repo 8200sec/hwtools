@@ -579,7 +579,7 @@ impl AppShell {
                     cx,
                 )
             }) {
-                tracing::error!(%error, "failed to open a new NyaTerm window");
+                tracing::error!(%error, "failed to open a new hwtools window");
             }
         });
     }
@@ -1013,7 +1013,7 @@ impl AppShell {
                 .justify_center()
                 .bg(rgb(0x101214))
                 .text_color(rgb(0xe7e9ea))
-                .child("Loading NyaTerm data...")
+                .child("Loading hwtools data...")
                 .into_any_element(),
             AppShellLifecycle::Recovery(state) => {
                 if state.data_directory.is_some() {
@@ -1035,7 +1035,7 @@ impl AppShell {
                             .flex()
                             .flex_col()
                             .gap_3()
-                            .child(div().text_xl().child("NyaTerm could not load its data"))
+                            .child(div().text_xl().child("hwtools could not load its data"))
                             .child(
                                 div()
                                     .text_sm()
@@ -1155,7 +1155,7 @@ impl AppShell {
                         .flex()
                         .flex_col()
                         .gap_3()
-                        .child(div().text_xl().child("NyaTerm could not save all changes"))
+                        .child(div().text_xl().child("hwtools could not save all changes"))
                         .child(
                             div()
                                 .text_sm()

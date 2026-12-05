@@ -58,7 +58,7 @@ impl NyaTermApp {
         let palette = self.theme_palette();
         let (support_info, support_rows) = {
             let mut support_info = format!(
-                "NyaTerm {}\nOS: {}\nArchitecture: {}\nMode: {:?}",
+                "hwtools {}\nOS: {}\nArchitecture: {}\nMode: {:?}",
                 env!("CARGO_PKG_VERSION"),
                 std::env::consts::OS,
                 std::env::consts::ARCH,

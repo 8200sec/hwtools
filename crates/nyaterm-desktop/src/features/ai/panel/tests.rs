@@ -370,7 +370,7 @@ fn ai_header_running_transition_notifies_root() {
             .set_chat_run_mode(AiMode::Agent, AiAgentKind::Nyaterm);
         let agent = app.ai_header_presentation();
         assert_ne!(ask.mode_label, agent.mode_label);
-        assert!(agent.mode_label.contains("NyaTerm"));
+        assert!(agent.mode_label.contains("hwtools"));
         assert_eq!(agent.conversation_title, "inspect");
         let before_new = app.ai_header_presentation();
         app.start_new_ai_chat(cx);

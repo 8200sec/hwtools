@@ -1,4 +1,5 @@
 use crate::features::ai::agent_management::AgentManagementView;
+use crate::features::pages::settings::{settings_form_row, settings_form_section};
 use crate::features::selects::SelectRegistry;
 use crate::features::settings::{
     KeybindingPresentationState, KeywordHighlightPresentationState, SearchEnginePresentationState,
@@ -14,7 +15,6 @@ use crate::models::{
     GithubGistAuthState, KeywordHighlightEditorField, KeywordMatchOption, SettingsTab,
     SnapshotPasswordPromptState, TranslationSecretDraft,
 };
-use crate::features::pages::settings::{settings_form_row, settings_form_section};
 use crate::theme::ThemePalette;
 use gpui::{
     AnyElement, AppContext as _, Context, Entity, FocusHandle, Focusable, FontWeight,
@@ -1264,25 +1264,33 @@ impl SettingsPanel {
                         palette,
                         t!("settings.versionCurrentVersion"),
                         None,
-                        div().text_color(rgb(palette.text)).child(format!("v{}", env!("CARGO_PKG_VERSION"))),
+                        div()
+                            .text_color(rgb(palette.text))
+                            .child(format!("v{}", env!("CARGO_PKG_VERSION"))),
                     ))
                     .child(settings_form_row(
                         palette,
                         t!("settings.versionReleaseChannel"),
                         None,
-                        div().text_color(rgb(palette.text)).child(t!("settings.versionStable")),
+                        div()
+                            .text_color(rgb(palette.text))
+                            .child(t!("settings.versionStable")),
                     ))
                     .child(settings_form_row(
                         palette,
                         t!("settings.versionReleaseDate"),
                         None,
-                        div().text_color(rgb(palette.text)).child("2026-11-28"),
+                        div().text_color(rgb(palette.text)).child("2026-12-05"),
                     ))
                     .child(settings_form_row(
                         palette,
                         t!("settings.versionPlatform"),
                         None,
-                        div().text_color(rgb(palette.text)).child(format!("{} / {}", std::env::consts::OS, std::env::consts::ARCH)),
+                        div().text_color(rgb(palette.text)).child(format!(
+                            "{} / {}",
+                            std::env::consts::OS,
+                            std::env::consts::ARCH
+                        )),
                     )),
             ))
             .child(settings_form_section(

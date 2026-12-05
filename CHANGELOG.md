@@ -31,6 +31,13 @@ in `docs-site/src/data/changelogData.ts`; update both locations when preparing a
 - **version info:** Replace the brief first-release notes with hwtools product description and use cases; remove the source-code section.
 - **release:** Publish hwtools v1.0.1 for macOS as a DMG installer.
 
+## [v1.0.2] — 2026-12-05
+
+### Fixed
+
+- **plugins:** Check native component compatibility against the upstream host API baseline instead of hwtools' independently versioned product release, restoring discovery and installation of compatible signed helpers.
+- **branding:** Replace remaining user-visible NyaTerm labels and messages with hwtools while retaining legacy data, protocol, and backup identifiers for compatibility.
+
 ## [Unreleased]
 
 ### Added

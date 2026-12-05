@@ -886,7 +886,7 @@ impl PluginPanel {
                     .text_size(px(11.))
                     .text_color(rgb(palette.text_dimmed))
                     .child(format!(
-                        "API {} · schema {} · NyaTerm {}",
+                        "API {} · schema {} · compatible host {}",
                         manifest.api_version, manifest.schema_version, manifest.host_version
                     )),
             );

@@ -430,7 +430,7 @@ impl NyaTermApp {
                                             .text_xs()
                                             .font_weight(FontWeight(600.))
                                             .text_color(rgb(palette.text))
-                                            .child("NyaTerm (.nya)"),
+                                            .child("hwtools backup (.nya)"),
                                     )
                                     .child(
                                         div()

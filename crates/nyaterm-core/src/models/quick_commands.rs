@@ -53,7 +53,7 @@ impl QuickCommandSegmentedSend {
             || self.version != 1
             || self.interval_ms > QUICK_COMMAND_SEGMENTED_SEND_MAX_INTERVAL_MS
         {
-            return Err("Unsupported or invalid segmented-send configuration; update NyaTerm before using it".into());
+            return Err("Unsupported or invalid segmented-send configuration; update hwtools before using it".into());
         }
         Ok(())
     }

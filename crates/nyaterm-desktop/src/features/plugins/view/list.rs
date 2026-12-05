@@ -423,7 +423,7 @@ impl PluginPanel {
                         component.id.title(),
                         &display_name,
                         &description,
-                        "NyaTerm",
+                        "hwtools",
                         &native_title,
                     ],
                 )

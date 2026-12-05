@@ -41,7 +41,7 @@ fn main() -> anyhow::Result<()> {
                 single_instance::RESTART_HANDOFF_DEADLINE,
             );
             let _ = std::fs::remove_file(&marker);
-            waited.context("wait for the previous NyaTerm instance to exit")?;
+            waited.context("wait for the previous hwtools instance to exit")?;
         }
     }
     let mut runtime = AppRuntime::resolve().context("resolve nyaterm runtime")?;
@@ -166,7 +166,7 @@ fn main() -> anyhow::Result<()> {
             .update(cx, |controller, cx| {
                 controller.launch(initial_activation, activation_rx, cx)
             })
-            .expect("failed to open NyaTerm windows");
+            .expect("failed to open hwtools windows");
 
         cx.activate(true);
     });

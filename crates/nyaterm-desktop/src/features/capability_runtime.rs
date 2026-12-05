@@ -531,7 +531,7 @@ impl NyaTermApp {
             return;
         }
         let Some(definition) = definition_for_tool(&request.tool) else {
-            self.reject_capability(request, "invalid_argument", "Unknown NyaTerm MCP tool.", cx);
+            self.reject_capability(request, "invalid_argument", "Unknown hwtools MCP tool.", cx);
             return;
         };
         if validate_tool_arguments(&request.tool, &request.arguments).is_err() {

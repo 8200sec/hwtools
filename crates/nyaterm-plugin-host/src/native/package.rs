@@ -1,8 +1,8 @@
 use crate::package::{io_error, read_bounded, reject_path_links};
 use minisign_verify::{PublicKey, Signature};
 use nyaterm_core::plugins::native::{
-    MAX_ARCHIVE_BYTES, MAX_FILES, MAX_MANIFEST_BYTES, MAX_PAYLOAD_BYTES, NativeComponentId,
-    NativeManifest, PUBLIC_KEY, RUNTIME, TARGET,
+    MAX_ARCHIVE_BYTES, MAX_FILES, MAX_MANIFEST_BYTES, MAX_PAYLOAD_BYTES,
+    NATIVE_COMPONENT_HOST_VERSION, NativeComponentId, NativeManifest, PUBLIC_KEY, RUNTIME, TARGET,
 };
 use nyaterm_core::plugins::{ErrorCode, PluginError, PluginResult, validate_resource_path};
 use sha2::{Digest, Sha256};
@@ -25,7 +25,7 @@ struct Trust<'a> {
     key: &'a str,
 }
 const TRUST: Trust<'static> = Trust {
-    version: env!("CARGO_PKG_VERSION"),
+    version: NATIVE_COMPONENT_HOST_VERSION,
     runtime: RUNTIME,
     target: TARGET,
     key: PUBLIC_KEY,
@@ -212,7 +212,7 @@ pub(super) fn manifest_digest(root: &Path) -> PluginResult<String> {
 #[cfg(test)]
 mod tests {
     use crate::native::package::{Trust, verify_with_trust};
-    use nyaterm_core::plugins::native::NativeComponentId;
+    use nyaterm_core::plugins::native::{NATIVE_COMPONENT_HOST_VERSION, NativeComponentId};
     use nyaterm_core::test_support::TestTempDir;
     use std::fs;
     fn fixture() -> TestTempDir {
@@ -237,7 +237,7 @@ mod tests {
     }
     fn trust() -> Trust<'static> {
         Trust {
-            version: "2.0.8",
+            version: NATIVE_COMPONENT_HOST_VERSION,
             runtime: "windows-msvc",
             target: "x86_64-pc-windows-msvc",
             key: include_str!("../../tests/fixtures/native/public-key.txt"),
@@ -258,6 +258,11 @@ mod tests {
     #[test]
     fn signature_and_runtime_compatibility_are_both_required() {
         let root = fixture();
+        let mut wrong = trust();
+        wrong.version = env!("CARGO_PKG_VERSION");
+        assert!(
+            verify_with_trust(root.path(), NativeComponentId::Vnc, &|| Ok(()), &wrong).is_err()
+        );
         let mut wrong = trust();
         wrong.runtime = "glibc-2.31";
         assert!(

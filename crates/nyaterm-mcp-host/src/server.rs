@@ -485,7 +485,7 @@ async fn handle_execute(
         .is_err()
     {
         cancellations.lock().await.remove(&key);
-        return rpc_error(id, "host_unavailable", "NyaTerm MCP Host is unavailable.");
+        return rpc_error(id, "host_unavailable", "hwtools MCP Host is unavailable.");
     }
     let result = tokio::select! {
         _ = reader.fill_buf() => {
@@ -498,13 +498,13 @@ async fn handle_execute(
         _ = cancellation.cancelled() => Err(rpc_failure("cancelled", "The MCP request was cancelled.")),
         result = tokio::time::timeout(reply_timeout, result) => match result {
             Ok(Ok(result)) => result,
-            Ok(Err(_)) => Err(rpc_failure("host_unavailable", "NyaTerm closed the MCP request.")),
+            Ok(Err(_)) => Err(rpc_failure("host_unavailable", "hwtools closed the MCP request.")),
             Err(_) => {
                 cancellation.cancel();
                 let _ = requests.unbounded_send(McpHostEvent::Cancelled {
                     request_id: host_request_id,
                 });
-                Err(rpc_failure("host_timeout", "NyaTerm MCP Host request timed out."))
+                Err(rpc_failure("host_timeout", "hwtools MCP Host request timed out."))
             },
         }
     };

@@ -47,7 +47,7 @@ pub fn codex_initialize_request(id: u64, version: &str) -> Value {
         "method": "initialize",
         "id": id,
         "params": {
-            "clientInfo": { "name": "nyaterm", "title": "NyaTerm", "version": version },
+            "clientInfo": { "name": "hwtools", "title": "hwtools", "version": version },
             "capabilities": { "experimentalApi": true }
         }
     })
@@ -149,7 +149,7 @@ pub fn codex_decline_server_request(id: u64, method: &str) -> Value {
         "mcpServer/elicitation/request" => json!({ "action": "decline", "content": null }),
         "item/tool/call" => json!({
             "success": false,
-            "contentItems": [{ "type": "inputText", "text": "Dynamic tools are disabled; use the configured NyaTerm MCP server." }]
+            "contentItems": [{ "type": "inputText", "text": "Dynamic tools are disabled; use the configured hwtools MCP server." }]
         }),
         _ => json!({ "decision": "decline" }),
     };
